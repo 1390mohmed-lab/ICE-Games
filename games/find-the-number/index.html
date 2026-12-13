@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF6E0">
+<title>جد الرقم</title>
+<style>
+/* الخط: نسخة محلية من Tajawal (نفس خط بقية الألعاب) */
+@font-face{font-family:'Tajawal';font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;src:url(../../fonts/tajawal-arabic-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(../../fonts/tajawal-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;src:url(../../fonts/tajawal-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(../../fonts/tajawal-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:800 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;src:url(../../fonts/tajawal-arabic-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:800 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(../../fonts/tajawal-latin-800-normal.woff2) format('woff2')}
+
+/* نفس عناصر التصميم المستخدمة في «برا السالفة» و«ذاكرة الشعارات» */
+:root{
+  --cream:#FFF6E0;--ink:#111;--ink-2:#3a3a3a;--white:#fff;
+  --cyan:#4FD1E8;--green:#6BCB77;--yellow:#FFD23F;--coral:#FF6B5E;
+  --purple:#B79CFF;--orange:#FFA94D;--pink:#FF8FC7;--blue:#7B9BFF;
+  --bw:3px;--radius:22px;--shadow:4px 4px 0 var(--ink);
+  font-family:"Tajawal","Segoe UI",Tahoma,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--cream);color:var(--ink)}
+body{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.brand{font-weight:900;font-size:1.1rem}
+#app{flex:1;width:100%;max-width:520px;margin:0 auto;padding:8px 14px 28px;display:flex;flex-direction:column}
+.screen{flex:1;display:flex;flex-direction:column;gap:16px;animation:pop .28s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:2.4rem;margin:0;font-weight:900;line-height:1.15}
+h3{margin:0 0 10px;font-size:1.05rem;font-weight:900}
+p{margin:0;color:var(--ink-2);line-height:1.6}
+.center{text-align:center}
+
+.card{background:var(--white);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.btn{font:inherit;font-weight:800;font-size:1.1rem;padding:14px 20px;border:var(--bw) solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.btn:focus-visible,.opt:focus-visible,.cell:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+.btn-block{width:100%}
+.btn-small{font-size:.9rem;padding:6px 14px;box-shadow:2px 2px 0 var(--ink)}
+.btn-small:active{transform:translate(2px,2px)}
+.btn-ghost{background:var(--white)}
+.btn-row{display:flex;gap:12px}
+.btn-row .btn{flex:1}
+
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}
+.opt{font:inherit;font-weight:800;padding:12px 8px;border:var(--bw) solid var(--ink);border-radius:16px;background:var(--white);cursor:pointer;box-shadow:2px 2px 0 var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.25;transition:transform .08s,box-shadow .08s,background .15s}
+.opt small{font-weight:700;color:var(--ink-2);font-size:.75rem}
+.opt .e{font-size:1.5rem}
+.opt.on{background:var(--cyan);transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.opts.lv .opt:nth-child(1).on{background:var(--green)}
+.opts.lv .opt:nth-child(2).on{background:var(--yellow)}
+.opts.lv .opt:nth-child(3).on{background:var(--coral)}
+.settings{display:flex;flex-direction:column;gap:16px}
+
+.pill{display:flex;align-items:center;gap:10px;background:var(--pc,var(--white));border:var(--bw) solid var(--ink);border-radius:999px;padding:8px 14px;box-shadow:var(--shadow);font-weight:800}
+.c-0{--pc:var(--cyan)}.c-1{--pc:var(--orange)}
+
+/* شريط المعلومات أثناء اللعب */
+.hud{display:flex;gap:10px;align-items:stretch}
+.hud .pill{padding:6px 12px;box-shadow:2px 2px 0 var(--ink);justify-content:center;gap:8px;min-width:0}
+.hud .time{flex:1}
+.hud .time b{font-size:1.3rem;min-width:3.2ch;text-align:center;font-variant-numeric:tabular-nums;direction:ltr}
+.hud .target{flex:none;background:var(--yellow);box-shadow:var(--shadow);padding:2px 18px;gap:10px;transform:rotate(-2deg)}
+.hud .target small{font-weight:800;font-size:.8rem}
+.hud .target b{font-size:2rem;line-height:1.2;min-width:2ch;text-align:center;display:inline-block}
+.hud .target.bump b{animation:bump .3s ease-out}
+@keyframes bump{40%{transform:scale(1.35)}}
+.hud .btn-small{align-self:center;flex:none}
+.scores{display:flex;gap:10px}
+.scores .pill{flex:1;justify-content:space-between;padding:6px 14px;box-shadow:2px 2px 0 var(--ink)}
+.scores b{font-size:1.3rem}
+
+/* شبكة الأرقام: نفس شكل بطاقات ذاكرة الشعارات */
+.board{display:grid;gap:6px;grid-template-columns:repeat(var(--cols),1fr);direction:ltr}
+.cell{font:inherit;font-weight:900;font-size:clamp(.78rem,3.1vw,1.15rem);padding:0;aspect-ratio:1;border:2.5px solid var(--ink);border-radius:12px;background:var(--white);color:var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer;transition:transform .08s,box-shadow .08s,background .12s}
+.board.c25{gap:10px}.board.c25 .cell{font-size:1.5rem;border-width:3px;border-radius:16px;box-shadow:3px 3px 0 var(--ink)}
+.cell:hover:not(:disabled){background:#FFF1B8}
+.cell:active:not(:disabled){transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.cell:disabled{cursor:default}
+.cell.player,.cell.cpu{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);animation:take .3s ease-out}
+.cell.player{background:var(--cyan)}
+.cell.cpu{background:var(--orange)}
+.cell.wrong,.cell.wrong:hover:not(:disabled){background:var(--coral);animation:shake .35s}
+@keyframes take{0%{transform:scale(.8)}60%{transform:scale(1.14)}100%{transform:translate(2px,2px)}}
+@keyframes shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.paused{padding:56px 16px;text-align:center;font-size:1.4rem;font-weight:900;display:flex;flex-direction:column;gap:6px;align-items:center}
+.paused .big{font-size:3rem;line-height:1}
+.paused p{font-weight:700}
+
+/* شاشة النتيجة */
+.res{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+.res .big{font-size:3.4rem;line-height:1}
+.stat{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stat .pill{background:var(--white);box-shadow:2px 2px 0 var(--ink)}
+.win{background:var(--green)}.draw{background:var(--yellow)}.lose{background:var(--coral)}
+.win p,.draw p,.lose p{color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="btn btn-small" id="homeBtn" hidden>القائمة</button>
+  <span class="brand">جد الرقم 🔢</span>
+</header>
+<main id="app"></main>
+
+<script>
+(function () {
+  const app = document.getElementById('app');
+  const homeBtn = document.getElementById('homeBtn');
+
+  // الإعدادات المختارة (تبقى محفوظة بين الجولات)
+  const cfg = { mode: 'solo', max: 50 };
+  const LEVELS = {
+    25:  { e: '🟢', label: 'سهل',   cols: 5 },
+    50:  { e: '🟡', label: 'متوسط', cols: 10 },
+    100: { e: '🔴', label: 'صعب',   cols: 10 }
+  };
+
+  // مؤقتات اللعبة (نوقفها عند أي تغيير للشاشة)
+  let timerId = null, cpuId = null;
+  function stopTimers() { clearInterval(timerId); clearInterval(cpuId); timerId = cpuId = null; }
+
+  function render(html) {
+    stopTimers();
+    app.innerHTML = '<section class="screen">' + html + '</section>';
+    window.scrollTo(0, 0);
+    return app.firstElementChild;
+  }
+
+  /* ---------- القائمة ---------- */
+  function menu() {
+    homeBtn.hidden = true;
+    const el = render(`
+      <div class="center"><h1>جد الرقم</h1><p>اضغط الأرقام بالترتيب من 1 وسابق الوقت</p></div>
+      <div class="card settings">
+        <div><h3>طريقة اللعب</h3>
+          <div class="opts two" id="modes">
+            <button class="opt" data-m="solo"><span class="e">🙋</span>ضد نفسك<small>سابق الوقت</small></button>
+            <button class="opt" data-m="cpu"><span class="e">🤖</span>ضد الكومبيوتر<small>من يجمع أكثر</small></button>
+          </div></div>
+        <div><h3>عدد الأرقام</h3>
+          <div class="opts three lv" id="lvls">
+            ${Object.keys(LEVELS).map(n => `<button class="opt" data-n="${n}"><span class="e">${LEVELS[n].e}</span>${LEVELS[n].label}<small>1 - ${n}</small></button>`).join('')}
+          </div></div>
+      </div>
+      <button class="btn btn-block" id="go">ابدأ اللعب 🚀</button>`);
+
+    const sync = () => {
+      el.querySelectorAll('#modes .opt').forEach(b => b.classList.toggle('on', b.dataset.m === cfg.mode));
+      el.querySelectorAll('#lvls .opt').forEach(b => b.classList.toggle('on', +b.dataset.n === cfg.max));
+    };
+    el.querySelector('#modes').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { cfg.mode = b.dataset.m; sync(); } };
+    el.querySelector('#lvls').onclick  = e => { const b = e.target.closest('[data-n]'); if (b) { cfg.max = +b.dataset.n; sync(); } };
+    el.querySelector('#go').onclick = play;
+    sync();
+  }
+
+  /* ---------- اللعب ---------- */
+  function play() {
+    homeBtn.hidden = false;
+    const max = cfg.max, vs = cfg.mode === 'cpu';
+    let target = 1, playerScore = 0, cpuScore = 0, paused = false;
+    let startTime = Date.now(), pauseTime = 0;
+
+    // ترتيب عشوائي للأرقام
+    const numbers = [];
+    for (let i = 1; i <= max; i++) numbers.push(i);
+    numbers.sort(() => Math.random() - 0.5);
+
+    const el = render(`
+      <div class="hud">
+        <div class="pill time">⏱ <b id="time">0.0</b></div>
+        <div class="pill target" id="targetBox"><small>ابحث عن</small><b id="target">1</b></div>
+        <button class="btn btn-small btn-ghost" id="pause">⏸ إيقاف</button>
+      </div>
+      ${vs ? `<div class="scores">
+        <div class="pill c-0"><span>أنت</span><b id="ps">0</b></div>
+        <div class="pill c-1"><span>الكومبيوتر</span><b id="cs">0</b></div></div>` : ''}
+      <div class="board c${max}" id="board" style="--cols:${LEVELS[max].cols}">
+        ${numbers.map(n => `<button class="cell" data-n="${n}">${n}</button>`).join('')}
+      </div>
+      <div class="card paused" id="paused" hidden><div class="big">⏸</div>اللعبة متوقفة مؤقتًا<p>الأرقام مخفية حتى تكمل</p></div>`);
+
+    const $ = s => el.querySelector(s);
+    const board = $('#board'), pauseBtn = $('#pause'), timeEl = $('#time'), targetEl = $('#target');
+    const cells = {};
+    board.querySelectorAll('.cell').forEach(c => { cells[c.dataset.n] = c; });
+
+    function updateScreen() {
+      targetEl.textContent = target > max ? '✓' : target;
+      const box = $('#targetBox'); box.classList.remove('bump'); void box.offsetWidth; box.classList.add('bump');
+      if (vs) { $('#ps').textContent = playerScore; $('#cs').textContent = cpuScore; }
+    }
+    function startTimers() {
+      timerId = setInterval(() => { timeEl.textContent = ((Date.now() - startTime) / 1000).toFixed(1); }, 100);
+      if (vs) cpuId = setInterval(cpuMove, 2500); // الكومبيوتر يجد رقمًا كل 2.5 ثانية
+    }
+    function take(cell, who) { cell.classList.remove('wrong'); cell.classList.add(who); cell.disabled = true; }
+    function next() { target++; updateScreen(); if (target > max) finish(); }
+
+    board.addEventListener('click', e => {
+      const cell = e.target.closest('.cell');
+      if (!cell || paused || cell.disabled) return;
+      if (+cell.dataset.n === target) { take(cell, 'player'); playerScore++; next(); }
+      else {
+        // خطأ: يحمر الزر لنصف ثانية
+        cell.classList.remove('wrong'); void cell.offsetWidth; cell.classList.add('wrong');
+        setTimeout(() => cell.classList.remove('wrong'), 500);
+      }
+    });
+
+    function cpuMove() {
+      const cell = cells[target];
+      if (!cell || cell.disabled) return;
+      take(cell, 'cpu'); cpuScore++; next();
+    }
+
+    pauseBtn.onclick = () => {
+      if (!paused) {            // إيقاف: نوقف المؤقتات ونخفي الأرقام حتى لا يغش اللاعب
+        pauseTime = Date.now(); paused = true; stopTimers();
+      } else {                  // استمرار: نؤخر وقت البداية بمقدار مدة الإيقاف
+        startTime += Date.now() - pauseTime; paused = false; startTimers();
+      }
+      board.hidden = paused; $('#paused').hidden = !paused;
+      pauseBtn.textContent = paused ? '▶ استمرار' : '⏸ إيقاف';
+    };
+
+    function finish() {
+      const seconds = ((Date.now() - startTime) / 1000).toFixed(1);
+      let cls, emoji, title, sub;
+      if (!vs)                         { cls = 'win';  emoji = '🎉'; title = 'أحسنت!';          sub = 'أنهيت كل الأرقام'; }
+      else if (playerScore > cpuScore) { cls = 'win';  emoji = '🏆'; title = 'فزت على الكومبيوتر!'; sub = 'كنت الأسرع'; }
+      else if (playerScore < cpuScore) { cls = 'lose'; emoji = '🤖'; title = 'فاز الكومبيوتر'; sub = 'حاول مرة ثانية'; }
+      else                             { cls = 'draw'; emoji = '🤝'; title = 'تعادل!';           sub = 'نفس عدد الأرقام'; }
+      const r = render(`
+        <div class="card ${cls} res"><div class="big">${emoji}</div><h1>${title}</h1><p>${sub}</p>
+          <div class="stat">
+            <div class="pill">الوقت <b>${seconds} ث</b></div>
+            ${vs ? `<div class="pill c-0">أنت <b>${playerScore}</b></div><div class="pill c-1">الكومبيوتر <b>${cpuScore}</b></div>` : ''}
+          </div></div>
+        <div class="btn-row"><button class="btn" id="again">العب مرة أخرى</button><button class="btn btn-ghost" id="toMenu">القائمة</button></div>`);
+      r.querySelector('#again').onclick = play;
+      r.querySelector('#toMenu').onclick = menu;
+    }
+
+    updateScreen();
+    startTimers();
+  }
+
+  homeBtn.onclick = menu;
+  menu();
+})();
+</script>
+</body>
+</html>

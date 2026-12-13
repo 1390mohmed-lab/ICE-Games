@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Arcade Darts 301</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <header class="top">
+    <div class="panel top p1" data-p="0"><div class="avatar"></div><div class="pill"><b class="sc">301</b></div></div>
+    <div class="panel top p2" data-p="1"><div class="avatar"></div><div class="pill"><b class="sc">301</b></div></div>
+  </header>
+
+  <section class="arena">
+    <div class="board-wrap" id="wrap">
+      <svg id="board" viewBox="0 0 500 500">
+        <g id="face"></g><g id="fx"></g><g id="darts"></g>
+        <g id="aim"><circle r="11"/><path d="M-19 0H-5M5 0H19M0-19V-5M0 5V19"/></g>
+      </svg>
+      <div id="popup" class="popup"></div>
+    </div>
+    <div class="slider v" id="vs"><i></i></div>
+  </section>
+  <div class="slider h" id="hs"><i></i></div>
+
+  <section class="hud">
+    <div id="turn" class="turn">Press Start</div>
+    <div class="stats">
+      <span>Darts <span id="dots"><u></u><u></u><u></u></span></span>
+      <span>Last: <b id="last">—</b></span>
+      <span>Turn: <b id="total">0</b></span>
+    </div>
+    <div class="tools">
+      <button id="restart">Restart</button>
+      <button id="newgame">New Game</button>
+      <button id="sound">Sound: On</button>
+      <button class="dbl">Double-Out: On</button>
+    </div>
+  </section>
+
+  <footer class="bottom">
+    <div class="panel p1" data-p="0"><div class="avatar"></div><div class="pill"><b class="sc">301</b></div></div>
+    <button id="throw" class="throw" disabled>THROW</button>
+    <div class="panel p2" data-p="1"><div class="avatar"></div><div class="pill"><b class="sc">301</b></div></div>
+  </footer>
+
+  <div id="start" class="overlay">
+    <h1>DARTS <em>301</em></h1>
+    <p>Two players · one device<br>Press STOP to lock the height,<br>then THROW to lock the direction</p>
+    <button class="dbl big">Double-Out: On</button>
+    <button id="startBtn" class="big go">Start Game</button>
+  </div>
+
+  <div id="win" class="overlay hidden">
+    <div class="trophy">🏆</div>
+    <h1 id="winner">Player 1 wins!</h1>
+    <button id="again" class="big go">Play Again</button>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

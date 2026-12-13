@@ -1,0 +1,23 @@
+/* Styles specific to "برا السالفة" */
+.role-card{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.role-card .secret{font-size:2.2rem;font-weight:900}
+.role-card.out{background:var(--coral)}
+.role-card.out p{color:var(--ink)}
+.cat-btn{width:100%;display:flex;align-items:center;gap:12px;justify-content:center}
+.timer-ring{position:relative;width:220px;height:220px;margin:0 auto}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:4rem;font-weight:900}
+.ring-bg{fill:var(--white);stroke:var(--ink);stroke-width:10}
+.ring-fg{fill:none;stroke:var(--coral);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.vote-btn{width:100%;display:flex;align-items:center;gap:12px;background:var(--pc)}
+.tally{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.result-banner{font-size:1.8rem;font-weight:900}
+.win{background:var(--green)}.lose{background:var(--coral)}
+.win p,.lose p{color:var(--ink)}
+
+.duel{display:flex;align-items:center;justify-content:center;gap:10px}
+.duel .who{display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:900;font-size:1.2rem;min-width:0;flex:1;text-align:center;word-break:break-word}
+.duel .big-avatar{width:84px;height:84px;font-size:2rem}
+.duel .ask{font-weight:900;font-size:1.6rem}
+.qcount{font-weight:800}
+.timer-ring.low .ring-fg{stroke:var(--ink)}

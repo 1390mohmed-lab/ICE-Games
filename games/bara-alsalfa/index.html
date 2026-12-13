@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF6E0">
+  <title>برا السالفة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="games/out-of-the-loop/game.css">
+<style>/* ICE GAMES: load the bundled Tajawal so this game matches the platform */
+@font-face{font-family:'Tajawal';font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;src:url(../../fonts/tajawal-arabic-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(../../fonts/tajawal-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;src:url(../../fonts/tajawal-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(../../fonts/tajawal-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:800 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF;src:url(../../fonts/tajawal-arabic-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-weight:800 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F;src:url(../../fonts/tajawal-latin-800-normal.woff2) format('woff2')}</style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="btn btn-small" id="homeBtn" hidden>الرئيسية</button>
+    <span class="brand">برا السالفة</span>
+  </header>
+  <main id="app"></main>
+
+  <!-- Core -->
+  <script src="js/players.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/main.js"></script>
+  <!-- Games: each game registers itself. Add new games below. -->
+  <script src="games/out-of-the-loop/data.js"></script>
+  <script src="games/out-of-the-loop/game.js"></script>
+  <script src="js/boot.js"></script>
+</body>
+</html>
