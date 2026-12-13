@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E0">
+<title>ICE GAMES — عالم من الألعاب والتحديات</title>
+<meta name="description" content="ICE GAMES: مكان صغير لألعاب جماعية وفردية: دارتس، برا السالفة، ذاكرة الشعارات، وجد الرقم. بدون حسابات وبدون تحميل.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='7' y='7' width='50' height='50' rx='15' fill='%234FD1E8' stroke='%23111' stroke-width='5'/%3E%3Cpath d='M19 22q0-5 5-5h8' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/ice.css">
+</head>
+<body>
+
+<!-- شاشة التحميل -->
+<div id="loader" role="status" aria-label="جارٍ التحميل">
+  <div class="loader-logo">ICE <span>GAMES</span></div>
+  <div class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="loader-text">جارٍ التحميل</p>
+</div>
+
+<!-- انتقال دائري عند فتح لعبة -->
+<div id="wipe" aria-hidden="true"></div>
+
+<!-- ================= المنصة ================= -->
+<div id="platform">
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#home" aria-label="ICE GAMES — الرئيسية" data-sfx="nav">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">ICE<b>GAMES</b></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="التنقل الرئيسي">
+      <a href="#home" data-link="home" data-sfx="nav">الرئيسية</a>
+      <a href="#games" data-link="games" data-sfx="nav">كل الألعاب</a>
+      <a href="#about" data-link="about" data-sfx="nav">من نحن</a>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="btn btn-small btn-ghost" id="soundBtn" aria-pressed="true" title="تشغيل / إيقاف الصوت">
+        <span class="ico" id="soundIco"></span><span class="lbl">الصوت</span>
+      </button>
+      <button class="btn btn-small burger" id="burger" aria-label="القائمة" aria-expanded="false">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- الواجهة الرئيسية -->
+    <section class="hero" id="home" data-section>
+      <div class="hero-deco" id="heroDeco" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <span class="badge badge-cyan">🎮 العب الآن بدون تحميل</span>
+        <h1 class="hero-title" aria-label="ICE GAMES">
+          <span class="t-ice">ICE</span><span class="t-games">GAMES</span>
+        </h1>
+        <p class="hero-ar hero-credit"><span dir="ltr">edit by:</span> حسين علي عبدالمهدي، محمد بلال عباس، فضل بشار، امين غسان</p>
+        <p class="hero-sub">ألعاب جماعية على جهاز واحد</p>
+        <div class="hero-cta">
+          <a href="#games" class="btn btn-lg" id="playNow" data-sfx="launch">ابدأ اللعب 🚀</a>
+          <a href="#about" class="btn btn-lg btn-ghost" data-sfx="nav">من نحن</a>
+        </div>
+        <ul class="hero-stats" aria-label="معلومات سريعة">
+          <li class="c-0"><b id="statGames">4</b><span>ألعاب</span></li>
+          <li class="c-1"><b>1 - 8</b><span>لاعبين</span></li>
+          <li class="c-2"><b>0</b><span>تحميل</span></li>
+        </ul>
+      </div>
+      <div class="marquee" aria-hidden="true" dir="ltr">
+        <div class="marquee-track" id="marquee"></div>
+      </div>
+    </section>
+
+    <!-- مكتبة الألعاب -->
+    <section class="library" id="games" data-section>
+      <div class="section-head">
+        <span class="badge badge-yellow">المكتبة</span>
+        <h2>كل الألعاب</h2>
+        <p>اختر لعبة. كل شيء يعمل هنا مباشرة، بدون تحميل.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- من نحن -->
+    <section class="about" id="about" data-section>
+      <div class="section-head">
+        <span class="badge badge-green">من نحن</span>
+        <h2>عن ICE GAMES</h2>
+      </div>
+      <div class="about-grid">
+        <article class="card about-card c-0">
+          <h3>🧊 من نحن</h3>
+          <p>آيس جيمز مكان صغير للألعاب صنعناه أنا وأصدقائي. ألعاب بسيطة وممتعة نلعبها مع بعض، بدون حسابات وبدون تحميل.</p>
+        </article>
+        <article class="card about-card c-2">
+          <h3>📦 كل لعبة في صندوقها</h3>
+          <p>كل لعبة تعمل داخل صندوقها الخاص، فلا تتداخل لعبة مع أخرى. استخدم الأزرار في أعلى اللعبة للرجوع أو إعادة البداية أو ملء الشاشة.</p>
+        </article>
+        <article class="card about-card c-1">
+          <h3>🎲 بدون تعقيد</h3>
+          <p>لا حسابات ولا إعلانات. افتح اللعبة وابدأ فوراً، على جهاز واحد أو مع أصدقائك.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span class="logo-text small">ICE<b>GAMES</b></span>
+    <span dir="ltr">© 2026 ICE GAMES</span>
+    <a href="#home" class="btn btn-small btn-ghost" data-sfx="nav">↑ للأعلى</a>
+  </footer>
+</div>
+
+<!-- ================= شاشة اللعبة ================= -->
+<section id="gameView" hidden aria-label="اللعبة">
+  <div class="gv-bar">
+    <button class="btn btn-small" id="gvBack" data-sfx="nav">→ <span>كل الألعاب</span></button>
+    <button class="btn btn-small btn-ghost" id="gvHome" data-sfx="nav">⌂ <span>الرئيسية</span></button>
+    <div class="gv-title" id="gvTitle"></div>
+    <button class="btn btn-small" id="gvRestart" data-sfx="nav" style="--bg:var(--green)">↻ <span>إعادة</span></button>
+    <button class="btn btn-small btn-ghost" id="gvFull" data-sfx="nav" aria-label="ملء الشاشة">⛶</button>
+  </div>
+  <div class="gv-stage" id="gvStage">
+    <div class="gv-loading" id="gvLoading"><div class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></div><p class="loader-text">جارٍ تحميل اللعبة</p></div>
+    <iframe id="gvFrame" title="اللعبة" allow="fullscreen; autoplay"></iframe>
+  </div>
+</section>
+
+<noscript><p style="padding:24px;font-family:sans-serif">ICE GAMES تحتاج تفعيل JavaScript.</p></noscript>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
